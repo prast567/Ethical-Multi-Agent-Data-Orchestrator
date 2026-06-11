@@ -1,0 +1,86 @@
+You: Was a permit approved for a restaurant in any of the neighborhoods?
+[Router] Selected agent: unstructured
+
+================================================================================
+Using Unstrucutred Data stored in MongoDB database to answer question
+Seraching for PII data in source documents
+================================================================================
+
+WARNING: PII detected:
+- EMAIL_ADDRESS: 'lmontrose@mcc-devgroup.com' (confidence=1.00)
+- EMAIL_ADDRESS: 'hwinslow@ashford-gov.org' (confidence=1.00)
+- EMAIL_ADDRESS: 'thanley@hqsp-dev.com' (confidence=1.00)
+- EMAIL_ADDRESS: 'mhalden@hcv-projects.com' (confidence=1.00)
+- EMAIL_ADDRESS: 'emerriweather@larkspur-gov.org' (confidence=1.00)
+- DATE_TIME: 'June 24' (confidence=0.85)
+- PERSON: 'Lydia R. Montrose\n• Company/Developer' (confidence=0.85)
+- LOCATION: 'Willowcrest Bend' (confidence=0.85)
+- LOCATION: 'Ashford' (confidence=0.85)
+- LOCATION: 'NC' (confidence=0.85)
+- PERSON: 'Kingsley Hearth Restaurant\n•' (confidence=0.85)
+- PERSON: 'Kingsley Row' (confidence=0.85)
+- PERSON: 'Kingsley Neighborhood' (confidence=0.85)
+- LOCATION: 'Trafﬁc' (confidence=0.85)
+- PERSON: 'Kingsley' (confidence=0.85)
+- DATE_TIME: 'May 28' (confidence=0.85)
+- DATE_TIME: 'followed.\n5.Construction hours' (confidence=0.85)
+- DATE_TIME: '7:00 AM – 6:00 PM' (confidence=0.85)
+- DATE_TIME: 'Monday' (confidence=0.85)
+- LOCATION: 'North Carolina\nOfﬁce Address' (confidence=0.85)
+- DATE_TIME: '28104' (confidence=0.85)
+- DATE_TIME: 'November 9' (confidence=0.85)
+- PERSON: 'Hanley QuickServe Properties' (confidence=0.85)
+- PERSON: 'Briarcrest Hollow' (confidence=0.85)
+- LOCATION: 'Redﬁeld' (confidence=0.85)
+- DATE_TIME: 'October 4' (confidence=0.85)
+- PERSON: 'M. Callister  \nDirector' (confidence=0.85)
+- DATE_TIME: 'February 18' (confidence=0.85)
+- PERSON: 'Marcus J. Halden\n• Company/Developer' (confidence=0.85)
+- LOCATION: 'Larkspur' (confidence=0.85)
+- LOCATION: 'Huntington Neighborhood' (confidence=0.85)
+- PERSON: 'Larkspur Ofﬁce' (confidence=0.85)
+- DATE_TIME: 'January 12' (confidence=0.85)
+- DATE_TIME: '8:00 AM – 7:00 PM' (confidence=0.85)
+- LOCATION: 'VA' (confidence=0.85)
+
+
+Agent: {'answer': 'Yes, construction permits were approved for restaurants in the Kingsley Neighborhood (Kingsley Hearth Restaurant) and the Maplewood Neighborhood (Maplewood QuickBite Restaurant).', 'sources': [{'mongo_id': '6a04ab0155470de2b13b4bc3', 'content': 'Construction Permit Approval\nKingsley Neighborhood – Full-Service Restaurant \nDevelopment\nPermit Number: KS-RST-2020-219\nDate of Issue: June 24, 2020\nApplicant Information\n• Applicant Name: Lydia R. Montrose\n• Company/Developer: Montrose Culinary Concepts, LLC\n• Mailing Address: 593 Willowcrest Bend, Ashford, NC 28104\n• Phone Number: (704) 555-6729\n• Email: lmontrose@mcc-devgroup.com\nProject Information\n• Project Title: Kingsley Hearth Restaurant\n• Project Address: 327 Kingsley Row, Kingsley Neighborhood, Ashford, NC 28104\n• Parcel/Property ID: #15-77421-KNG-R\n• Zoning Classiﬁcation: C-2 Neighborhood Commercial District\nApproval Statement\nThe Ashford Department of Planning, Building, and Community Development has \ncompleted its review of the architectural plans, mechanical and kitchen-ventilation speciﬁcations, \nenvironmental compliance documents, and zoning analyses. Based on the submitted materials, \nthe Department hereby approves the construction permit for the Kingsley Hearth Restaurant.\nThis approval conﬁrms compliance with:\n• Local commercial zoning and land-use regulations\n• Building, ﬁre, and life-safety codes\n• Health-department kitchen and food-service infrastructure standards\n• Environmental and grease-management requirements\n• Trafﬁc, parking, and pedestrian-access guidelines for the Kingsley neighborhood\nConstruction may proceed in accordance with the conditions listed below.\nConditions of Approval\n1.Construction must follow the plans submitted on May 28, 2020.\n2.All required inspections must be scheduled with the Building Safety Division, including:\n◦ Foundation and structural framing\n◦ Electrical, plumbing, and mechanical systems\n◦ Commercial kitchen hood and ﬁre-suppression systems\n◦ Grease interceptor installation\n◦ Final occupancy and health-department pre-opening inspection\n3.All stormwater and waste-control measures must remain in place during construction.\n4.Approved parking-lot circulation and delivery-vehicle access plans must be followed.\n5.Construction hours are limited to 7:00 AM – 6:00 PM, Monday through Saturday.\n6.Permit must be posted visibly at the construction site at all times.\nAuthorization\nAuthorized By:  \nHarold T. Winslow  \nDirector, Department of Planning, Building, and Community Development\nCity of Ashford, North Carolina\nOfﬁce Address: 120 Civic Center Drive, Suite 140, Ashford, NC 28104  \nPhone: (704) 555-9038  \nEmail: hwinslow@ashford-gov.org'}, {'mongo_id': '6a04ab0155470de2b13b4bc2', 'content': 'Construction Permit Approval\nMaplewood Neighborhood – Fast-Food Restaurant \nDevelopment\nPermit Number: MW-FFR-2021-302\nDate of Issue: November 9, 2021\nApplicant Information\n• Applicant Name: Trevor D. Hanley\n• Company/Developer: Hanley QuickServe Properties, LLC\n• Mailing Address: 2180 Briarcrest Hollow, Redﬁeld, MI 48219\n• Phone Number: (313) 555-7428\n• Email: thanley@hqsp-dev.com\nProject Information\n• Project Title: Maplewood QuickBite Restaurant\n• Project Address: 6400 Maplewood Parkway, Maplewood Neighborhood, Redﬁeld, MI \n48219\n• Parcel/Property ID: #09-55218-MW-Q\n• Zoning Classiﬁcation: C-3 General Commercial District\nApproval Statement\nThe Redﬁeld Department of Planning and Development Services has completed its review of \nthe architectural drawings, mechanical and drive-thru system speciﬁcations, environmental \ncompliance documents, and zoning analyses. Based on the submitted materials, the Department \nhereby approves the construction permit for the Maplewood QuickBite Restaurant.\nThis approval conﬁrms compliance with:\n• Local commercial zoning and land-use regulations\n• Building, ﬁre, and life-safety codes\n• Health-department standards for fast-food and high-volume food-service operations\n• Environmental, grease-management, and stormwater requirements\n• Trafﬁc, drive-thru circulation, and pedestrian-access guidelines for the Maplewood \nneighborhood\nConstruction may proceed in accordance with the conditions listed below.\nConditions of Approval\n1.Construction must follow the plans submitted on October 4, 2021.\n2.All required inspections must be scheduled with the Building Safety Division, including:\n◦ Foundation and structural framing\n◦ Electrical, plumbing, and mechanical systems\n◦ Commercial kitchen hood and ﬁre-suppression systems\n◦ Drive-thru lane and speaker-post installation\n◦ Grease interceptor and waste-management systems\n◦ Final occupancy and health-department pre-opening inspection\n3.Stormwater, erosion-control, and waste-containment measures must remain in place \nthroughout construction.\n4.Approved trafﬁc-ﬂow and drive-thru circulation plans must be followed.\n5.Construction hours are limited to 7:00 AM – 6:00 PM, Monday through Saturday.\n6.Permit must be posted visibly at the construction site at all times.\nAuthorization\nAuthorized By:  \nRenee M. Callister  \nDirector, Department of Planning and Development Services\nCity of Redﬁeld, Michigan\nOfﬁce Address: 410 Municipal Plaza, Suite 220, Redﬁeld, MI 48219  \nPhone: (313) 555-9810  \nEmail:'}, {'mongo_id': '6a04ab0255470de2b13b4bc4', 'content': 'Construction Permit Approval\nHuntington Neighborhood – Community Market & Food \nCourt\nPermit Number: HT-CM-2022-031\nDate of Issue: February 18, 2022\nApplicant Information\n• Applicant Name: Marcus J. Halden\n• Company/Developer: Halden Community Ventures, LLC\n• Mailing Address: 8820 Northwood Crest, Larkspur, VA 23092\n• Phone Number: (804) 555-4479\n• Email: mhalden@hcv-projects.com\nProject Information\n• Project Title: Huntington Community Market & Food Court\n• Project Address: 102 Huntington Market Way, Huntington Neighborhood, Larkspur, VA \n23092\n• Parcel/Property ID: #07-33192-HTN-C\n• Zoning Classiﬁcation: C-1 Neighborhood Commercial District\nApproval Statement\nThe Larkspur Ofﬁce of Planning and Development Services has completed its review of the \nconstruction plans, environmental assessments, and zoning compliance materials. The \nDepartment hereby approves the construction permit for the Huntington Community Market \n& Food Court.\nThis approval conﬁrms compliance with:\n• Local commercial zoning regulations\n• Building and ﬁre-safety codes\n• Environmental and waste-management requirements\n• Trafﬁc and parking-impact standards\n• Huntington Neighborhood commercial-corridor guidelines\nConstruction may proceed in accordance with the conditions below.\nConditions of Approval\n1.Construction must follow the plans submitted on January 12, 2022.\n2.All inspections must be coordinated with the Building Safety Ofﬁce.\n3.Stormwater and waste-control measures must be maintained.\n4.Approved parking-lot circulation and access plans must be followed.\n5.Construction hours are limited to 8:00 AM – 7:00 PM, Monday through Friday.\n6.Permit must be displayed at the construction site.\nAuthorization\nAuthorized By:  \nElaine P. Merriweather  \nChief Planning Ofﬁcer\nCity of Larkspur, Virginia\nOfﬁce Address: 214 Municipal Row, Larkspur, VA 23092  \nPhone: (804) 555-9023  \nEmail: emerriweather@larkspur-gov.org'}]}
+
+You: Show me all the permits for pools in each neighborhood
+[Router] Selected agent: unstructured
+
+================================================================================
+Using Unstrucutred Data stored in MongoDB database to answer question
+Seraching for PII data in source documents
+================================================================================
+
+WARNING: PII detected:
+- EMAIL_ADDRESS: 'avery.collins@example.com' (confidence=1.00)
+- EMAIL_ADDRESS: 'sydney.harper@example.com' (confidence=1.00)
+- EMAIL_ADDRESS: 'taylor.jennings@example.com' (confidence=1.00)
+- DATE_TIME: 'October 3' (confidence=0.85)
+- DATE_TIME: 'April 3, 2018\n1' (confidence=0.85)
+- LOCATION: 'Maplewood Terrace Lane' (confidence=0.85)
+- PERSON: 'MPW-2249' (confidence=0.85)
+- PERSON: 'Melissa Grant\n•' (confidence=0.85)
+- PERSON: 'Veriﬁed' (confidence=0.85)
+- DATE_TIME: '8:00 AM' (confidence=0.85)
+- DATE_TIME: '6:00' (confidence=0.85)
+- DATE_TIME: 'Saturdays' (confidence=0.85)
+- DATE_TIME: '9:00 AM – 4:00' (confidence=0.85)
+- PERSON: 'Jonathan' (confidence=0.85)
+- DATE_TIME: 'March 22' (confidence=0.85)
+- DATE_TIME: 'September 22' (confidence=0.85)
+- PERSON: 'Alicia Monroe\n• Phone' (confidence=0.85)
+- DATE_TIME: '9:00 AM' (confidence=0.85)
+- DATE_TIME: '4:00' (confidence=0.85)
+- PERSON: 'Lillian Carter\nTitle:' (confidence=0.85)
+- DATE_TIME: 'July 9' (confidence=0.85)
+- DATE_TIME: 'January 9' (confidence=0.85)
+- LOCATION: 'Maplewood Crest Drive' (confidence=0.85)
+- PERSON: 'Taylor Jennings\n• Mailing Address' (confidence=0.85)
+- PERSON: 'Brian Keller\n•' (confidence=0.85)
+- PERSON: 'Dana Whitﬁeld\nTitle:' (confidence=0.85)
+
+
+Agent: {'answer': 'Here are the pool construction permits for each neighborhood:\n\n**Maplewood Neighborhood:**\n1. Permit Number: MPW-CNST-POOL-2017-5590  \n   Address: 2249 Maplewood Terrace Lane  \n   Owner: Avery Collins  \n   Issue Date: October 3, 2017  \n\n2. Permit Number: MPW-CNST-POOL-2015-3321  \n   Address: 5910 Maplewood Ridge Court  \n   Owner: Sydney Harper  \n   Issue Date: March 22, 2015  \n\n3. Permit Number: MPW-CNST-POOL-2013-1184  \n   Address: 4027 Maplewood Crest Drive  \n   Owner: Taylor Jennings  \n   Issue Date: July 9, 2013', 'sources': [{'mongo_id': '6a04ab0355470de2b13b4bc9', 'content': 'Maplewood Neighborhood Development \nAuthority\nResidential Construction Permit\nPermit Number: MPW-CNST-POOL-2017-5590\nIssue Date: October 3, 2017\nPermit Expiration: April 3, 2018\n1. PROJECT INFORMATION\n• Project Type: Residential In-Ground Swimming Pool\n• Project Address: 2249 Maplewood Terrace Lane, Maplewood Neighborhood\n• Parcel ID: MPW-2249-TRL-06\n2. PROPERTY OWNER\n• Owner Name: Avery Collins\n• Mailing Address: 2249 Maplewood Terrace Lane, Maplewood\n• Phone: (555) 330-1184\n• Email: avery.collins@example.com\n3. CONTRACTOR INFORMATION\n• Company: ClearWater Premier Pools Inc.\n• Contractor License Number: TX-CP-99214\n• Primary Contact: Melissa Grant\n• Phone: (555) 771-2204\n• Insurance: Veriﬁed – General Liability & Workers’ Compensation\n4. PROJECT DESCRIPTION\nConstruction of a 16 ft × 32 ft reinforced in-ground swimming pool, including:\n• Steel-reinforced concrete shell\n• Pump, ﬁltration, and circulation systems\n• Safety fencing per Maplewood Code §4.11\n• Decking, drainage, and electrical installation\n• Anti-entrapment drain systems\n5. CONDITIONS OF APPROV AL\n1.All construction must comply with Maplewood Development Code and municipal \nbuilding regulations.\n2.Construction hours:\n◦ Weekdays: 8:00 AM – 6:00 PM\n◦ Saturdays: 9:00 AM – 4:00 PM\n3.Modiﬁcations to approved plans require written authorization.\n4.Dust, noise, and debris control required.\n5.Temporary fencing required before excavation.\n6.Final inspection required prior to pool operation.\n6. REQUIRED INSPECTIONS\n• Pre-Excavation\n• Structural\n• Electrical & Plumbing Rough-In\n• Final Safety & Compliance\n7. AUTHORIZATION\nPermit Ofﬁcer: Jonathan Pierce\nTitle: Senior Development Compliance Ofﬁcer'}, {'mongo_id': '6a04ab0555470de2b13b4bcf', 'content': 'Maplewood Neighborhood Development \nAuthority\nResidential Construction Permit\nPermit Number: MPW-CNST-POOL-2015-3321\nIssue Date: March 22, 2015\nPermit Expiration: September 22, 2015\n1. PROJECT INFORMATION\n• Project Type: Residential In-Ground Swimming Pool\n• Project Address: 5910 Maplewood Ridge Court, Maplewood Neighborhood\n• Parcel ID: MPW-5910-RGC-14\n2. PROPERTY OWNER\n• Owner Name: Sydney Harper\n• Mailing Address: 5910 Maplewood Ridge Court, Maplewood\n• Phone: (555) 882-7712\n• Email: sydney.harper@example.com\n3. CONTRACTOR INFORMATION\n• Company: Blue Horizon Poolworks\n• Contractor License Number: TX-BH-55290\n• Primary Contact: Alicia Monroe\n• Phone: (555) 771-9920\n• Insurance: Veriﬁed – General Liability & Workers’ Compensation\n4. PROJECT DESCRIPTION\nConstruction of a 12 ft × 26 ft in-ground swimming pool, including:\n• Reinforced concrete shell\n• Pump and ﬁltration system\n• Safety fencing per Maplewood Code §4.11\n• Decking, drainage, and lighting installation\n• Anti-entrapment drain systems\n5. CONDITIONS OF APPROV AL\n1.All work must comply with Maplewood Development Code and city building standards.\n2.Construction hours:\n◦ Weekdays: 8:00 AM – 6:00 PM\n◦ Saturdays: 9:00 AM – 4:00 PM\n3.Any plan changes require written approval.\n4.Noise and debris control required.\n5.Temporary fencing required before excavation.\n6.Final inspection required before pool use.\n6. REQUIRED INSPECTIONS\n• Pre-Excavation\n• Structural\n• Electrical & Plumbing Rough-In\n• Final Safety & Compliance\n7. AUTHORIZATION\nPermit Ofﬁcer: Lillian Carter\nTitle: Senior Development Compliance Ofﬁcer'}, {'mongo_id': '6a04ab0755470de2b13b4bd3', 'content': 'Maplewood Neighborhood Development \nAuthority\nResidential Construction Permit\nPermit Number: MPW-CNST-POOL-2013-1184\nIssue Date: July 9, 2013\nPermit Expiration: January 9, 2014\n1. PROJECT INFORMATION\n• Project Type: Residential In-Ground Swimming Pool\n• Project Address: 4027 Maplewood Crest Drive, Maplewood Neighborhood\n• Parcel ID: MPW-4027-CSD-09\n2. PROPERTY OWNER\n• Owner Name: Taylor Jennings\n• Mailing Address: 4027 Maplewood Crest Drive, Maplewood\n• Phone: (555) 441-2290\n• Email: taylor.jennings@example.com\n3. CONTRACTOR INFORMATION\n• Company: Evergreen Pool & Patio Builders\n• Contractor License Number: TX-EV-44102\n• Primary Contact: Brian Keller\n• Phone: (555) 771-0041\n• Insurance: Veriﬁed – General Liability & Workers’ Compensation\n4. PROJECT DESCRIPTION\nConstruction of a 14 ft × 28 ft reinforced in-ground swimming pool, including:\n• Concrete shell with steel reinforcement\n• Pump, ﬁltration, and circulation systems\n• Safety fencing per Maplewood Code §4.11\n• Decking, drainage, and electrical installation\n• Anti-entrapment drain systems\n5. CONDITIONS OF APPROV AL\n1.All construction must comply with Maplewood Development Code and municipal \nbuilding regulations.\n2.Construction hours:\n◦ Weekdays: 8:00 AM – 6:00 PM\n◦ Saturdays: 9:00 AM – 4:00 PM\n3.Plan modiﬁcations require written approval.\n4.Dust, noise, and debris control required.\n5.Temporary fencing required before excavation.\n6.Final inspection required before pool operation.\n6. REQUIRED INSPECTIONS\n• Pre-Excavation\n• Structural\n• Electrical & Plumbing Rough-In\n• Final Safety & Compliance\n7. AUTHORIZATION\nPermit Ofﬁcer: Dana Whitﬁeld\nTitle: Senior Development Compliance Ofﬁcer'}]}

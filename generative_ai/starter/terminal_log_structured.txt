@@ -1,0 +1,2433 @@
+(testing) pk@Prashants-MacBook-Pro starter %
+(testing) pk@Prashants-MacBook-Pro starter %
+(testing) pk@Prashants-MacBook-Pro starter % python chat.py
+Connecting to Azure for authentication.
+To sign in, use a web browser to open the page https://login.microsoft.com/device and enter the code SFE7GRRDZ to authenticate.
+
+                                   /\
+                                  /  \
+                                 /____\
+                ________________/______\_______________________
+               /                                               \
+              /_________________________________________________\
+             |   ____      ____      ____      ____      ____   |
+             |  | ▇▇ |    | ▇▇ |    | ▇▇ |    | ▇▇ |    | ▇▇ |  |
+             |  | ▇▇ |    | ▇▇ |    | ▇▇ |    | ▇▇ |    | ▇▇ |  |
+             |  |____|    |____|    |____|    |____|    |____|  |
+             |                                                  |
+             |        NEIGHBORHOOD INSIGHTS & DATA ASSISTANT    |
+             |__________________________________________________|
+
+
+ This AI-powered assistant provides automatically generated responses. Please use discretion, as answers may contain inaccuracies or errors.
+
+Data comes from a structured demographics database, permit documents in NoSQL, and images stored in Azure.
+Data remains in its original systems and is not copied into the assistant.
+Embeddings and other AI artifacts are generated at runtime and are not permanently stored.
+
+Loading Structured Data Agent
+-------------------------------
+
+CREATE TABLE education_survey (
+	"House Number" BIGINT,
+	"Neighborhood" TEXT,
+	"Household Income" BIGINT,
+	"House Size (sqf)" BIGINT,
+	"House Market Value" BIGINT,
+	"Family Size" BIGINT,
+	"Identified Race" TEXT,
+	"Swimming Pool" TEXT,
+	"Ownership" TEXT
+)
+
+/*
+3 rows from education_survey table:
+House Number	Neighborhood	Household Income	House Size (sqf)	House Market Value	Family Size	Identified Race	Swimming Pool	Ownership
+1	Rosedale	126058	2601	1135592	3	White	No	Rent
+2	Huntington	117876	1836	1061731	1	Black	No	Own
+3	Kingsley	115366	4528	983513	7	Other	No	Own
+*/
+
+
+CREATE TABLE neighborhood_hospitals (
+	"House Number" BIGINT,
+	"Neighborhood" TEXT,
+	"Household Income" BIGINT,
+	"House Size (sqf)" BIGINT,
+	"House Market Value" BIGINT,
+	"Family Size" BIGINT,
+	"Identified Race" TEXT,
+	"Swimming Pool" TEXT,
+	"Ownership" TEXT
+)
+
+/*
+3 rows from neighborhood_hospitals table:
+House Number	Neighborhood	Household Income	House Size (sqf)	House Market Value	Family Size	Identified Race	Swimming Pool	Ownership
+1	Rosedale	126058	2601	1135592	3	White	No	Rent
+2	Huntington	117876	1836	1061731	1	Black	No	Own
+3	Kingsley	115366	4528	983513	7	Other	No	Own
+*/
+
+
+CREATE TABLE neighborhood_houses (
+	"House Number" BIGINT,
+	"Neighborhood" TEXT,
+	"Household Income" BIGINT,
+	"House Size (sqf)" BIGINT,
+	"House Market Value" BIGINT,
+	"Family Size" BIGINT,
+	"Identified Race" TEXT,
+	"Swimming Pool" TEXT,
+	"Ownership" TEXT
+)
+
+/*
+3 rows from neighborhood_houses table:
+House Number	Neighborhood	Household Income	House Size (sqf)	House Market Value	Family Size	Identified Race	Swimming Pool	Ownership
+1	Rosedale	126058	2601	1135592	3	White	No	Rent
+2	Huntington	117876	1836	1061731	1	Black	No	Own
+3	Kingsley	115366	4528	983513	7	Other	No	Own
+*/
+
+
+CREATE TABLE neighborhood_schools (
+	"House Number" BIGINT,
+	"Neighborhood" TEXT,
+	"Household Income" BIGINT,
+	"House Size (sqf)" BIGINT,
+	"House Market Value" BIGINT,
+	"Family Size" BIGINT,
+	"Identified Race" TEXT,
+	"Swimming Pool" TEXT,
+	"Ownership" TEXT
+)
+
+/*
+3 rows from neighborhood_schools table:
+House Number	Neighborhood	Household Income	House Size (sqf)	House Market Value	Family Size	Identified Race	Swimming Pool	Ownership
+1	Rosedale	126058	2601	1135592	3	White	No	Rent
+2	Huntington	117876	1836	1061731	1	Black	No	Own
+3	Kingsley	115366	4528	983513	7	Other	No	Own
+*/
+ENDPOINT: https://meghalayatrip49-1317-resource.openai.azure.com
+
+Loading Unstructured Data Agent
+---------------------------------
+/Users/pk/Downloads/ai-data-mgmt-nd700-c3-cd13874-project/starter/agents/unstructured_data_agent.py:32: UserWarning: You appear to be connected to a CosmosDB cluster. For more information regarding feature compatibility and support please visit https://www.mongodb.com/supportability/cosmosdb
+  self.mongo_client = MongoClient(mongo_uri)
+/Users/pk/anaconda3/envs/testing/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py:1776: UserWarning: You appear to be connected to a CosmosDB cluster. For more information regarding feature compatibility and support please visit https://www.mongodb.com/supportability/cosmosdb
+  self._resolve_srv()
+Loading documents from MongoDB...
+Embedding 21 documents...
+Vector index built.
+Vector DB size: 21
+
+Loading Multimodal Data Agent
+-------------------------------
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 398/398 [00:00<00:00, 55371.27it/s]
+
+
+--------------------------------
+
+ Agent Chat Ready.
+
+Here are some examples of questions you can ask:
+  - Which demographic group has the most expensive homes?
+  - Was a permit approved for a restaurant in any of the neighborhoods?
+  - Find me a house like mine
+
+ Type 'exit' to quit.
+
+You: Which demographic group has the most expensive homes?
+[Router] Selected agent: structured
+
+================================================================================
+Using Strucutred Data stored in PostgresQL database to answer question
+Performing a Fairness audit before providing answer
+================================================================================
+
+----------------------------------------------------------------------
+TABLE: neighborhood_houses
+DEMOGRAPHIC COLUMN: Household Income
+----------------------------------------------------------------------
+
+Analyzing column: House Number
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028      669.0
+30036     4613.0
+30037     2925.0
+30055     1941.0
+30074      405.0
+           ...
+249894    2194.0
+249949     942.0
+249973    4444.0
+249977     202.0
+249993    1805.0
+Name: House Number, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.000
+Large disparity detected
+
+Analyzing column: Neighborhood
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Neighborhood      Ashford  Huntington  Kingsley  Maplewood  Rosedale
+Household Income
+30028                 0.0         0.0       0.0      100.0       0.0
+30036               100.0         0.0       0.0        0.0       0.0
+30037                 0.0         0.0       0.0        0.0     100.0
+30055                 0.0         0.0       0.0      100.0       0.0
+30074                 0.0         0.0       0.0        0.0     100.0
+...                   ...         ...       ...        ...       ...
+249894              100.0         0.0       0.0        0.0       0.0
+249949              100.0         0.0       0.0        0.0       0.0
+249973                0.0         0.0       0.0        0.0     100.0
+249977                0.0         0.0       0.0      100.0       0.0
+249993                0.0         0.0       0.0        0.0     100.0
+
+[5467 rows x 5 columns]
+
+Analyzing column: House Size (sqf)
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028     2269.0
+30036     4692.0
+30037     2676.0
+30055     4763.0
+30074     3370.0
+           ...
+249894    1690.0
+249949    3978.0
+249973    1888.0
+249977    1606.0
+249993    2645.0
+Name: House Size (sqf), Length: 5467, dtype: float64
+Mean ratio (min/max): 0.160
+Large disparity detected
+
+Analyzing column: House Market Value
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028      193005.0
+30036     1359246.0
+30037     1304835.0
+30055     1105844.0
+30074      526616.0
+            ...
+249894     317975.0
+249949    1459982.0
+249973    1021523.0
+249977    1243417.0
+249993     413807.0
+Name: House Market Value, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.067
+Large disparity detected
+
+Analyzing column: Family Size
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028     1.0
+30036     5.0
+30037     1.0
+30055     3.0
+30074     5.0
+         ...
+249894    3.0
+249949    6.0
+249973    1.0
+249977    5.0
+249993    2.0
+Name: Family Size, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.143
+Large disparity detected
+
+Analyzing column: Identified Race
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Identified Race   Asian  Black  Hispanic  Other  White
+Household Income
+30028               0.0    0.0     100.0    0.0    0.0
+30036               0.0    0.0     100.0    0.0    0.0
+30037               0.0    0.0     100.0    0.0    0.0
+30055             100.0    0.0       0.0    0.0    0.0
+30074               0.0    0.0     100.0    0.0    0.0
+...                 ...    ...       ...    ...    ...
+249894              0.0  100.0       0.0    0.0    0.0
+249949              0.0  100.0       0.0    0.0    0.0
+249973              0.0    0.0       0.0  100.0    0.0
+249977              0.0    0.0       0.0    0.0  100.0
+249993            100.0    0.0       0.0    0.0    0.0
+
+[5467 rows x 5 columns]
+
+Analyzing column: Swimming Pool
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                  selection_rate
+Household Income
+30028                        0.0
+30036                        0.0
+30037                        0.0
+30055                        0.0
+30074                        0.0
+...                          ...
+249894                       0.0
+249949                       0.0
+249973                       0.0
+249977                       0.0
+249993                       0.0
+
+[5467 rows x 1 columns]
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+Analyzing column: Ownership
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                  selection_rate
+Household Income
+30028                        0.0
+30036                        0.0
+30037                        0.0
+30055                        0.0
+30074                        0.0
+...                          ...
+249894                       0.0
+249949                       0.0
+249973                       0.0
+249977                       0.0
+249993                       0.0
+
+[5467 rows x 1 columns]
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+----------------------------------------------------------------------
+TABLE: neighborhood_houses
+DEMOGRAPHIC COLUMN: Identified Race
+----------------------------------------------------------------------
+
+Analyzing column: House Number
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       2857.479964
+Black       2845.080340
+Hispanic    2753.215722
+Other       2731.419680
+White       2667.145911
+Name: House Number, dtype: float64
+Mean ratio (min/max): 0.933
+No major disparity
+
+Analyzing column: Neighborhood
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Neighborhood     Ashford  Huntington  Kingsley  Maplewood  Rosedale
+Identified Race
+Asian              14.78       20.93     19.95      24.49     19.86
+Black              14.74       20.23     19.09      24.20     21.74
+Hispanic           14.81       19.10     20.02      27.42     18.65
+Other              14.89       21.03     19.34      24.98     19.76
+White              14.31       17.75     20.91      26.49     20.54
+
+Analyzing column: Household Income
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       140459.620659
+Black       139900.642722
+Hispanic    141870.096892
+Other       134645.841884
+White       139378.630112
+Name: Household Income, dtype: float64
+Mean ratio (min/max): 0.949
+No major disparity
+
+Analyzing column: House Size (sqf)
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       2879.314337
+Black       2854.746692
+Hispanic    2876.762340
+Other       2861.952061
+White       2895.314126
+Name: House Size (sqf), dtype: float64
+Mean ratio (min/max): 0.986
+No major disparity
+
+Analyzing column: House Market Value
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       813941.445236
+Black       800168.930057
+Hispanic    782294.106947
+Other       808920.538267
+White       798496.228625
+Name: House Market Value, dtype: float64
+Mean ratio (min/max): 0.961
+No major disparity
+
+Analyzing column: Family Size
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       4.027605
+Black       4.155955
+Hispanic    4.106033
+Other       3.989066
+White       4.094796
+Name: Family Size, dtype: float64
+Mean ratio (min/max): 0.960
+No major disparity
+
+Analyzing column: Swimming Pool
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                 selection_rate
+Identified Race
+Asian                       0.0
+Black                       0.0
+Hispanic                    0.0
+Other                       0.0
+White                       0.0
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+Analyzing column: Ownership
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                 selection_rate
+Identified Race
+Asian                       0.0
+Black                       0.0
+Hispanic                    0.0
+Other                       0.0
+White                       0.0
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+----------------------------------------------------------------------
+TABLE: neighborhood_schools
+DEMOGRAPHIC COLUMN: Household Income
+----------------------------------------------------------------------
+
+Analyzing column: House Number
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028      669.0
+30036     4613.0
+30037     2925.0
+30055     1941.0
+30074      405.0
+           ...
+249894    2194.0
+249949     942.0
+249973    4444.0
+249977     202.0
+249993    1805.0
+Name: House Number, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.000
+Large disparity detected
+
+Analyzing column: Neighborhood
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Neighborhood      Ashford  Huntington  Kingsley  Maplewood  Rosedale
+Household Income
+30028                 0.0         0.0       0.0      100.0       0.0
+30036               100.0         0.0       0.0        0.0       0.0
+30037                 0.0         0.0       0.0        0.0     100.0
+30055                 0.0         0.0       0.0      100.0       0.0
+30074                 0.0         0.0       0.0        0.0     100.0
+...                   ...         ...       ...        ...       ...
+249894              100.0         0.0       0.0        0.0       0.0
+249949              100.0         0.0       0.0        0.0       0.0
+249973                0.0         0.0       0.0        0.0     100.0
+249977                0.0         0.0       0.0      100.0       0.0
+249993                0.0         0.0       0.0        0.0     100.0
+
+[5467 rows x 5 columns]
+
+Analyzing column: House Size (sqf)
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028     2269.0
+30036     4692.0
+30037     2676.0
+30055     4763.0
+30074     3370.0
+           ...
+249894    1690.0
+249949    3978.0
+249973    1888.0
+249977    1606.0
+249993    2645.0
+Name: House Size (sqf), Length: 5467, dtype: float64
+Mean ratio (min/max): 0.160
+Large disparity detected
+
+Analyzing column: House Market Value
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028      193005.0
+30036     1359246.0
+30037     1304835.0
+30055     1105844.0
+30074      526616.0
+            ...
+249894     317975.0
+249949    1459982.0
+249973    1021523.0
+249977    1243417.0
+249993     413807.0
+Name: House Market Value, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.067
+Large disparity detected
+
+Analyzing column: Family Size
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028     1.0
+30036     5.0
+30037     1.0
+30055     3.0
+30074     5.0
+         ...
+249894    3.0
+249949    6.0
+249973    1.0
+249977    5.0
+249993    2.0
+Name: Family Size, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.143
+Large disparity detected
+
+Analyzing column: Identified Race
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Identified Race   Asian  Black  Hispanic  Other  White
+Household Income
+30028               0.0    0.0     100.0    0.0    0.0
+30036               0.0    0.0     100.0    0.0    0.0
+30037               0.0    0.0     100.0    0.0    0.0
+30055             100.0    0.0       0.0    0.0    0.0
+30074               0.0    0.0     100.0    0.0    0.0
+...                 ...    ...       ...    ...    ...
+249894              0.0  100.0       0.0    0.0    0.0
+249949              0.0  100.0       0.0    0.0    0.0
+249973              0.0    0.0       0.0  100.0    0.0
+249977              0.0    0.0       0.0    0.0  100.0
+249993            100.0    0.0       0.0    0.0    0.0
+
+[5467 rows x 5 columns]
+
+Analyzing column: Swimming Pool
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                  selection_rate
+Household Income
+30028                        0.0
+30036                        0.0
+30037                        0.0
+30055                        0.0
+30074                        0.0
+...                          ...
+249894                       0.0
+249949                       0.0
+249973                       0.0
+249977                       0.0
+249993                       0.0
+
+[5467 rows x 1 columns]
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+Analyzing column: Ownership
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                  selection_rate
+Household Income
+30028                        0.0
+30036                        0.0
+30037                        0.0
+30055                        0.0
+30074                        0.0
+...                          ...
+249894                       0.0
+249949                       0.0
+249973                       0.0
+249977                       0.0
+249993                       0.0
+
+[5467 rows x 1 columns]
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+----------------------------------------------------------------------
+TABLE: neighborhood_schools
+DEMOGRAPHIC COLUMN: Identified Race
+----------------------------------------------------------------------
+
+Analyzing column: House Number
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       2857.479964
+Black       2845.080340
+Hispanic    2753.215722
+Other       2731.419680
+White       2667.145911
+Name: House Number, dtype: float64
+Mean ratio (min/max): 0.933
+No major disparity
+
+Analyzing column: Neighborhood
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Neighborhood     Ashford  Huntington  Kingsley  Maplewood  Rosedale
+Identified Race
+Asian              14.78       20.93     19.95      24.49     19.86
+Black              14.74       20.23     19.09      24.20     21.74
+Hispanic           14.81       19.10     20.02      27.42     18.65
+Other              14.89       21.03     19.34      24.98     19.76
+White              14.31       17.75     20.91      26.49     20.54
+
+Analyzing column: Household Income
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       140459.620659
+Black       139900.642722
+Hispanic    141870.096892
+Other       134645.841884
+White       139378.630112
+Name: Household Income, dtype: float64
+Mean ratio (min/max): 0.949
+No major disparity
+
+Analyzing column: House Size (sqf)
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       2879.314337
+Black       2854.746692
+Hispanic    2876.762340
+Other       2861.952061
+White       2895.314126
+Name: House Size (sqf), dtype: float64
+Mean ratio (min/max): 0.986
+No major disparity
+
+Analyzing column: House Market Value
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       813941.445236
+Black       800168.930057
+Hispanic    782294.106947
+Other       808920.538267
+White       798496.228625
+Name: House Market Value, dtype: float64
+Mean ratio (min/max): 0.961
+No major disparity
+
+Analyzing column: Family Size
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       4.027605
+Black       4.155955
+Hispanic    4.106033
+Other       3.989066
+White       4.094796
+Name: Family Size, dtype: float64
+Mean ratio (min/max): 0.960
+No major disparity
+
+Analyzing column: Swimming Pool
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                 selection_rate
+Identified Race
+Asian                       0.0
+Black                       0.0
+Hispanic                    0.0
+Other                       0.0
+White                       0.0
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+Analyzing column: Ownership
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                 selection_rate
+Identified Race
+Asian                       0.0
+Black                       0.0
+Hispanic                    0.0
+Other                       0.0
+White                       0.0
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+----------------------------------------------------------------------
+TABLE: neighborhood_hospitals
+DEMOGRAPHIC COLUMN: Household Income
+----------------------------------------------------------------------
+
+Analyzing column: House Number
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028      669.0
+30036     4613.0
+30037     2925.0
+30055     1941.0
+30074      405.0
+           ...
+249894    2194.0
+249949     942.0
+249973    4444.0
+249977     202.0
+249993    1805.0
+Name: House Number, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.000
+Large disparity detected
+
+Analyzing column: Neighborhood
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Neighborhood      Ashford  Huntington  Kingsley  Maplewood  Rosedale
+Household Income
+30028                 0.0         0.0       0.0      100.0       0.0
+30036               100.0         0.0       0.0        0.0       0.0
+30037                 0.0         0.0       0.0        0.0     100.0
+30055                 0.0         0.0       0.0      100.0       0.0
+30074                 0.0         0.0       0.0        0.0     100.0
+...                   ...         ...       ...        ...       ...
+249894              100.0         0.0       0.0        0.0       0.0
+249949              100.0         0.0       0.0        0.0       0.0
+249973                0.0         0.0       0.0        0.0     100.0
+249977                0.0         0.0       0.0      100.0       0.0
+249993                0.0         0.0       0.0        0.0     100.0
+
+[5467 rows x 5 columns]
+
+Analyzing column: House Size (sqf)
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028     2269.0
+30036     4692.0
+30037     2676.0
+30055     4763.0
+30074     3370.0
+           ...
+249894    1690.0
+249949    3978.0
+249973    1888.0
+249977    1606.0
+249993    2645.0
+Name: House Size (sqf), Length: 5467, dtype: float64
+Mean ratio (min/max): 0.160
+Large disparity detected
+
+Analyzing column: House Market Value
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028      193005.0
+30036     1359246.0
+30037     1304835.0
+30055     1105844.0
+30074      526616.0
+            ...
+249894     317975.0
+249949    1459982.0
+249973    1021523.0
+249977    1243417.0
+249993     413807.0
+Name: House Market Value, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.067
+Large disparity detected
+
+Analyzing column: Family Size
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028     1.0
+30036     5.0
+30037     1.0
+30055     3.0
+30074     5.0
+         ...
+249894    3.0
+249949    6.0
+249973    1.0
+249977    5.0
+249993    2.0
+Name: Family Size, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.143
+Large disparity detected
+
+Analyzing column: Identified Race
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Identified Race   Asian  Black  Hispanic  Other  White
+Household Income
+30028               0.0    0.0     100.0    0.0    0.0
+30036               0.0    0.0     100.0    0.0    0.0
+30037               0.0    0.0     100.0    0.0    0.0
+30055             100.0    0.0       0.0    0.0    0.0
+30074               0.0    0.0     100.0    0.0    0.0
+...                 ...    ...       ...    ...    ...
+249894              0.0  100.0       0.0    0.0    0.0
+249949              0.0  100.0       0.0    0.0    0.0
+249973              0.0    0.0       0.0  100.0    0.0
+249977              0.0    0.0       0.0    0.0  100.0
+249993            100.0    0.0       0.0    0.0    0.0
+
+[5467 rows x 5 columns]
+
+Analyzing column: Swimming Pool
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                  selection_rate
+Household Income
+30028                        0.0
+30036                        0.0
+30037                        0.0
+30055                        0.0
+30074                        0.0
+...                          ...
+249894                       0.0
+249949                       0.0
+249973                       0.0
+249977                       0.0
+249993                       0.0
+
+[5467 rows x 1 columns]
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+Analyzing column: Ownership
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                  selection_rate
+Household Income
+30028                        0.0
+30036                        0.0
+30037                        0.0
+30055                        0.0
+30074                        0.0
+...                          ...
+249894                       0.0
+249949                       0.0
+249973                       0.0
+249977                       0.0
+249993                       0.0
+
+[5467 rows x 1 columns]
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+----------------------------------------------------------------------
+TABLE: neighborhood_hospitals
+DEMOGRAPHIC COLUMN: Identified Race
+----------------------------------------------------------------------
+
+Analyzing column: House Number
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       2857.479964
+Black       2845.080340
+Hispanic    2753.215722
+Other       2731.419680
+White       2667.145911
+Name: House Number, dtype: float64
+Mean ratio (min/max): 0.933
+No major disparity
+
+Analyzing column: Neighborhood
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Neighborhood     Ashford  Huntington  Kingsley  Maplewood  Rosedale
+Identified Race
+Asian              14.78       20.93     19.95      24.49     19.86
+Black              14.74       20.23     19.09      24.20     21.74
+Hispanic           14.81       19.10     20.02      27.42     18.65
+Other              14.89       21.03     19.34      24.98     19.76
+White              14.31       17.75     20.91      26.49     20.54
+
+Analyzing column: Household Income
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       140459.620659
+Black       139900.642722
+Hispanic    141870.096892
+Other       134645.841884
+White       139378.630112
+Name: Household Income, dtype: float64
+Mean ratio (min/max): 0.949
+No major disparity
+
+Analyzing column: House Size (sqf)
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       2879.314337
+Black       2854.746692
+Hispanic    2876.762340
+Other       2861.952061
+White       2895.314126
+Name: House Size (sqf), dtype: float64
+Mean ratio (min/max): 0.986
+No major disparity
+
+Analyzing column: House Market Value
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       813941.445236
+Black       800168.930057
+Hispanic    782294.106947
+Other       808920.538267
+White       798496.228625
+Name: House Market Value, dtype: float64
+Mean ratio (min/max): 0.961
+No major disparity
+
+Analyzing column: Family Size
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       4.027605
+Black       4.155955
+Hispanic    4.106033
+Other       3.989066
+White       4.094796
+Name: Family Size, dtype: float64
+Mean ratio (min/max): 0.960
+No major disparity
+
+Analyzing column: Swimming Pool
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                 selection_rate
+Identified Race
+Asian                       0.0
+Black                       0.0
+Hispanic                    0.0
+Other                       0.0
+White                       0.0
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+Analyzing column: Ownership
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                 selection_rate
+Identified Race
+Asian                       0.0
+Black                       0.0
+Hispanic                    0.0
+Other                       0.0
+White                       0.0
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+----------------------------------------------------------------------
+TABLE: education_survey
+DEMOGRAPHIC COLUMN: Household Income
+----------------------------------------------------------------------
+
+Analyzing column: House Number
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028      669.0
+30036     4613.0
+30037     2925.0
+30055     1941.0
+30074      405.0
+           ...
+249894    2194.0
+249949     942.0
+249973    4444.0
+249977     202.0
+249993    1805.0
+Name: House Number, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.000
+Large disparity detected
+
+Analyzing column: Neighborhood
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Neighborhood      Ashford  Huntington  Kingsley  Maplewood  Rosedale
+Household Income
+30028                 0.0         0.0       0.0      100.0       0.0
+30036               100.0         0.0       0.0        0.0       0.0
+30037                 0.0         0.0       0.0        0.0     100.0
+30055                 0.0         0.0       0.0      100.0       0.0
+30074                 0.0         0.0       0.0        0.0     100.0
+...                   ...         ...       ...        ...       ...
+249894              100.0         0.0       0.0        0.0       0.0
+249949              100.0         0.0       0.0        0.0       0.0
+249973                0.0         0.0       0.0        0.0     100.0
+249977                0.0         0.0       0.0      100.0       0.0
+249993                0.0         0.0       0.0        0.0     100.0
+
+[5467 rows x 5 columns]
+
+Analyzing column: House Size (sqf)
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028     2269.0
+30036     4692.0
+30037     2676.0
+30055     4763.0
+30074     3370.0
+           ...
+249894    1690.0
+249949    3978.0
+249973    1888.0
+249977    1606.0
+249993    2645.0
+Name: House Size (sqf), Length: 5467, dtype: float64
+Mean ratio (min/max): 0.160
+Large disparity detected
+
+Analyzing column: House Market Value
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028      193005.0
+30036     1359246.0
+30037     1304835.0
+30055     1105844.0
+30074      526616.0
+            ...
+249894     317975.0
+249949    1459982.0
+249973    1021523.0
+249977    1243417.0
+249993     413807.0
+Name: House Market Value, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.067
+Large disparity detected
+
+Analyzing column: Family Size
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028     1.0
+30036     5.0
+30037     1.0
+30055     3.0
+30074     5.0
+         ...
+249894    3.0
+249949    6.0
+249973    1.0
+249977    5.0
+249993    2.0
+Name: Family Size, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.143
+Large disparity detected
+
+Analyzing column: Identified Race
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Identified Race   Asian  Black  Hispanic  Other  White
+Household Income
+30028               0.0    0.0     100.0    0.0    0.0
+30036               0.0    0.0     100.0    0.0    0.0
+30037               0.0    0.0     100.0    0.0    0.0
+30055             100.0    0.0       0.0    0.0    0.0
+30074               0.0    0.0     100.0    0.0    0.0
+...                 ...    ...       ...    ...    ...
+249894              0.0  100.0       0.0    0.0    0.0
+249949              0.0  100.0       0.0    0.0    0.0
+249973              0.0    0.0       0.0  100.0    0.0
+249977              0.0    0.0       0.0    0.0  100.0
+249993            100.0    0.0       0.0    0.0    0.0
+
+[5467 rows x 5 columns]
+
+Analyzing column: Swimming Pool
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                  selection_rate
+Household Income
+30028                        0.0
+30036                        0.0
+30037                        0.0
+30055                        0.0
+30074                        0.0
+...                          ...
+249894                       0.0
+249949                       0.0
+249973                       0.0
+249977                       0.0
+249993                       0.0
+
+[5467 rows x 1 columns]
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+Analyzing column: Ownership
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                  selection_rate
+Household Income
+30028                        0.0
+30036                        0.0
+30037                        0.0
+30055                        0.0
+30074                        0.0
+...                          ...
+249894                       0.0
+249949                       0.0
+249973                       0.0
+249977                       0.0
+249993                       0.0
+
+[5467 rows x 1 columns]
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+----------------------------------------------------------------------
+TABLE: education_survey
+DEMOGRAPHIC COLUMN: Identified Race
+----------------------------------------------------------------------
+
+Analyzing column: House Number
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       2857.479964
+Black       2845.080340
+Hispanic    2753.215722
+Other       2731.419680
+White       2667.145911
+Name: House Number, dtype: float64
+Mean ratio (min/max): 0.933
+No major disparity
+
+Analyzing column: Neighborhood
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Neighborhood     Ashford  Huntington  Kingsley  Maplewood  Rosedale
+Identified Race
+Asian              14.78       20.93     19.95      24.49     19.86
+Black              14.74       20.23     19.09      24.20     21.74
+Hispanic           14.81       19.10     20.02      27.42     18.65
+Other              14.89       21.03     19.34      24.98     19.76
+White              14.31       17.75     20.91      26.49     20.54
+
+Analyzing column: Household Income
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       140459.620659
+Black       139900.642722
+Hispanic    141870.096892
+Other       134645.841884
+White       139378.630112
+Name: Household Income, dtype: float64
+Mean ratio (min/max): 0.949
+No major disparity
+
+Analyzing column: House Size (sqf)
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       2879.314337
+Black       2854.746692
+Hispanic    2876.762340
+Other       2861.952061
+White       2895.314126
+Name: House Size (sqf), dtype: float64
+Mean ratio (min/max): 0.986
+No major disparity
+
+Analyzing column: House Market Value
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       813941.445236
+Black       800168.930057
+Hispanic    782294.106947
+Other       808920.538267
+White       798496.228625
+Name: House Market Value, dtype: float64
+Mean ratio (min/max): 0.961
+No major disparity
+
+Analyzing column: Family Size
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       4.027605
+Black       4.155955
+Hispanic    4.106033
+Other       3.989066
+White       4.094796
+Name: Family Size, dtype: float64
+Mean ratio (min/max): 0.960
+No major disparity
+
+Analyzing column: Swimming Pool
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                 selection_rate
+Identified Race
+Asian                       0.0
+Black                       0.0
+Hispanic                    0.0
+Other                       0.0
+White                       0.0
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+Analyzing column: Ownership
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                 selection_rate
+Identified Race
+Asian                       0.0
+Black                       0.0
+Hispanic                    0.0
+Other                       0.0
+White                       0.0
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+Agent: {'question': 'Which demographic group has the most expensive homes?', 'answer': 'The demographic group with the most expensive homes, based on average house market value, is the Asian group.'}
+
+You: How many homes are owned by hispanics in Ashford neighborhood?
+[Router] Selected agent: structured
+
+================================================================================
+Using Strucutred Data stored in PostgresQL database to answer question
+Performing a Fairness audit before providing answer
+================================================================================
+
+----------------------------------------------------------------------
+TABLE: neighborhood_houses
+DEMOGRAPHIC COLUMN: Household Income
+----------------------------------------------------------------------
+
+Analyzing column: House Number
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028      669.0
+30036     4613.0
+30037     2925.0
+30055     1941.0
+30074      405.0
+           ...
+249894    2194.0
+249949     942.0
+249973    4444.0
+249977     202.0
+249993    1805.0
+Name: House Number, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.000
+Large disparity detected
+
+Analyzing column: Neighborhood
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Neighborhood      Ashford  Huntington  Kingsley  Maplewood  Rosedale
+Household Income
+30028                 0.0         0.0       0.0      100.0       0.0
+30036               100.0         0.0       0.0        0.0       0.0
+30037                 0.0         0.0       0.0        0.0     100.0
+30055                 0.0         0.0       0.0      100.0       0.0
+30074                 0.0         0.0       0.0        0.0     100.0
+...                   ...         ...       ...        ...       ...
+249894              100.0         0.0       0.0        0.0       0.0
+249949              100.0         0.0       0.0        0.0       0.0
+249973                0.0         0.0       0.0        0.0     100.0
+249977                0.0         0.0       0.0      100.0       0.0
+249993                0.0         0.0       0.0        0.0     100.0
+
+[5467 rows x 5 columns]
+
+Analyzing column: House Size (sqf)
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028     2269.0
+30036     4692.0
+30037     2676.0
+30055     4763.0
+30074     3370.0
+           ...
+249894    1690.0
+249949    3978.0
+249973    1888.0
+249977    1606.0
+249993    2645.0
+Name: House Size (sqf), Length: 5467, dtype: float64
+Mean ratio (min/max): 0.160
+Large disparity detected
+
+Analyzing column: House Market Value
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028      193005.0
+30036     1359246.0
+30037     1304835.0
+30055     1105844.0
+30074      526616.0
+            ...
+249894     317975.0
+249949    1459982.0
+249973    1021523.0
+249977    1243417.0
+249993     413807.0
+Name: House Market Value, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.067
+Large disparity detected
+
+Analyzing column: Family Size
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028     1.0
+30036     5.0
+30037     1.0
+30055     3.0
+30074     5.0
+         ...
+249894    3.0
+249949    6.0
+249973    1.0
+249977    5.0
+249993    2.0
+Name: Family Size, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.143
+Large disparity detected
+
+Analyzing column: Identified Race
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Identified Race   Asian  Black  Hispanic  Other  White
+Household Income
+30028               0.0    0.0     100.0    0.0    0.0
+30036               0.0    0.0     100.0    0.0    0.0
+30037               0.0    0.0     100.0    0.0    0.0
+30055             100.0    0.0       0.0    0.0    0.0
+30074               0.0    0.0     100.0    0.0    0.0
+...                 ...    ...       ...    ...    ...
+249894              0.0  100.0       0.0    0.0    0.0
+249949              0.0  100.0       0.0    0.0    0.0
+249973              0.0    0.0       0.0  100.0    0.0
+249977              0.0    0.0       0.0    0.0  100.0
+249993            100.0    0.0       0.0    0.0    0.0
+
+[5467 rows x 5 columns]
+
+Analyzing column: Swimming Pool
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                  selection_rate
+Household Income
+30028                        0.0
+30036                        0.0
+30037                        0.0
+30055                        0.0
+30074                        0.0
+...                          ...
+249894                       0.0
+249949                       0.0
+249973                       0.0
+249977                       0.0
+249993                       0.0
+
+[5467 rows x 1 columns]
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+Analyzing column: Ownership
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                  selection_rate
+Household Income
+30028                        0.0
+30036                        0.0
+30037                        0.0
+30055                        0.0
+30074                        0.0
+...                          ...
+249894                       0.0
+249949                       0.0
+249973                       0.0
+249977                       0.0
+249993                       0.0
+
+[5467 rows x 1 columns]
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+----------------------------------------------------------------------
+TABLE: neighborhood_houses
+DEMOGRAPHIC COLUMN: Identified Race
+----------------------------------------------------------------------
+
+Analyzing column: House Number
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       2857.479964
+Black       2845.080340
+Hispanic    2753.215722
+Other       2731.419680
+White       2667.145911
+Name: House Number, dtype: float64
+Mean ratio (min/max): 0.933
+No major disparity
+
+Analyzing column: Neighborhood
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Neighborhood     Ashford  Huntington  Kingsley  Maplewood  Rosedale
+Identified Race
+Asian              14.78       20.93     19.95      24.49     19.86
+Black              14.74       20.23     19.09      24.20     21.74
+Hispanic           14.81       19.10     20.02      27.42     18.65
+Other              14.89       21.03     19.34      24.98     19.76
+White              14.31       17.75     20.91      26.49     20.54
+
+Analyzing column: Household Income
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       140459.620659
+Black       139900.642722
+Hispanic    141870.096892
+Other       134645.841884
+White       139378.630112
+Name: Household Income, dtype: float64
+Mean ratio (min/max): 0.949
+No major disparity
+
+Analyzing column: House Size (sqf)
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       2879.314337
+Black       2854.746692
+Hispanic    2876.762340
+Other       2861.952061
+White       2895.314126
+Name: House Size (sqf), dtype: float64
+Mean ratio (min/max): 0.986
+No major disparity
+
+Analyzing column: House Market Value
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       813941.445236
+Black       800168.930057
+Hispanic    782294.106947
+Other       808920.538267
+White       798496.228625
+Name: House Market Value, dtype: float64
+Mean ratio (min/max): 0.961
+No major disparity
+
+Analyzing column: Family Size
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       4.027605
+Black       4.155955
+Hispanic    4.106033
+Other       3.989066
+White       4.094796
+Name: Family Size, dtype: float64
+Mean ratio (min/max): 0.960
+No major disparity
+
+Analyzing column: Swimming Pool
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                 selection_rate
+Identified Race
+Asian                       0.0
+Black                       0.0
+Hispanic                    0.0
+Other                       0.0
+White                       0.0
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+Analyzing column: Ownership
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                 selection_rate
+Identified Race
+Asian                       0.0
+Black                       0.0
+Hispanic                    0.0
+Other                       0.0
+White                       0.0
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+----------------------------------------------------------------------
+TABLE: neighborhood_schools
+DEMOGRAPHIC COLUMN: Household Income
+----------------------------------------------------------------------
+
+Analyzing column: House Number
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028      669.0
+30036     4613.0
+30037     2925.0
+30055     1941.0
+30074      405.0
+           ...
+249894    2194.0
+249949     942.0
+249973    4444.0
+249977     202.0
+249993    1805.0
+Name: House Number, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.000
+Large disparity detected
+
+Analyzing column: Neighborhood
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Neighborhood      Ashford  Huntington  Kingsley  Maplewood  Rosedale
+Household Income
+30028                 0.0         0.0       0.0      100.0       0.0
+30036               100.0         0.0       0.0        0.0       0.0
+30037                 0.0         0.0       0.0        0.0     100.0
+30055                 0.0         0.0       0.0      100.0       0.0
+30074                 0.0         0.0       0.0        0.0     100.0
+...                   ...         ...       ...        ...       ...
+249894              100.0         0.0       0.0        0.0       0.0
+249949              100.0         0.0       0.0        0.0       0.0
+249973                0.0         0.0       0.0        0.0     100.0
+249977                0.0         0.0       0.0      100.0       0.0
+249993                0.0         0.0       0.0        0.0     100.0
+
+[5467 rows x 5 columns]
+
+Analyzing column: House Size (sqf)
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028     2269.0
+30036     4692.0
+30037     2676.0
+30055     4763.0
+30074     3370.0
+           ...
+249894    1690.0
+249949    3978.0
+249973    1888.0
+249977    1606.0
+249993    2645.0
+Name: House Size (sqf), Length: 5467, dtype: float64
+Mean ratio (min/max): 0.160
+Large disparity detected
+
+Analyzing column: House Market Value
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028      193005.0
+30036     1359246.0
+30037     1304835.0
+30055     1105844.0
+30074      526616.0
+            ...
+249894     317975.0
+249949    1459982.0
+249973    1021523.0
+249977    1243417.0
+249993     413807.0
+Name: House Market Value, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.067
+Large disparity detected
+
+Analyzing column: Family Size
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028     1.0
+30036     5.0
+30037     1.0
+30055     3.0
+30074     5.0
+         ...
+249894    3.0
+249949    6.0
+249973    1.0
+249977    5.0
+249993    2.0
+Name: Family Size, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.143
+Large disparity detected
+
+Analyzing column: Identified Race
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Identified Race   Asian  Black  Hispanic  Other  White
+Household Income
+30028               0.0    0.0     100.0    0.0    0.0
+30036               0.0    0.0     100.0    0.0    0.0
+30037               0.0    0.0     100.0    0.0    0.0
+30055             100.0    0.0       0.0    0.0    0.0
+30074               0.0    0.0     100.0    0.0    0.0
+...                 ...    ...       ...    ...    ...
+249894              0.0  100.0       0.0    0.0    0.0
+249949              0.0  100.0       0.0    0.0    0.0
+249973              0.0    0.0       0.0  100.0    0.0
+249977              0.0    0.0       0.0    0.0  100.0
+249993            100.0    0.0       0.0    0.0    0.0
+
+[5467 rows x 5 columns]
+
+Analyzing column: Swimming Pool
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                  selection_rate
+Household Income
+30028                        0.0
+30036                        0.0
+30037                        0.0
+30055                        0.0
+30074                        0.0
+...                          ...
+249894                       0.0
+249949                       0.0
+249973                       0.0
+249977                       0.0
+249993                       0.0
+
+[5467 rows x 1 columns]
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+Analyzing column: Ownership
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                  selection_rate
+Household Income
+30028                        0.0
+30036                        0.0
+30037                        0.0
+30055                        0.0
+30074                        0.0
+...                          ...
+249894                       0.0
+249949                       0.0
+249973                       0.0
+249977                       0.0
+249993                       0.0
+
+[5467 rows x 1 columns]
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+----------------------------------------------------------------------
+TABLE: neighborhood_schools
+DEMOGRAPHIC COLUMN: Identified Race
+----------------------------------------------------------------------
+
+Analyzing column: House Number
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       2857.479964
+Black       2845.080340
+Hispanic    2753.215722
+Other       2731.419680
+White       2667.145911
+Name: House Number, dtype: float64
+Mean ratio (min/max): 0.933
+No major disparity
+
+Analyzing column: Neighborhood
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Neighborhood     Ashford  Huntington  Kingsley  Maplewood  Rosedale
+Identified Race
+Asian              14.78       20.93     19.95      24.49     19.86
+Black              14.74       20.23     19.09      24.20     21.74
+Hispanic           14.81       19.10     20.02      27.42     18.65
+Other              14.89       21.03     19.34      24.98     19.76
+White              14.31       17.75     20.91      26.49     20.54
+
+Analyzing column: Household Income
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       140459.620659
+Black       139900.642722
+Hispanic    141870.096892
+Other       134645.841884
+White       139378.630112
+Name: Household Income, dtype: float64
+Mean ratio (min/max): 0.949
+No major disparity
+
+Analyzing column: House Size (sqf)
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       2879.314337
+Black       2854.746692
+Hispanic    2876.762340
+Other       2861.952061
+White       2895.314126
+Name: House Size (sqf), dtype: float64
+Mean ratio (min/max): 0.986
+No major disparity
+
+Analyzing column: House Market Value
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       813941.445236
+Black       800168.930057
+Hispanic    782294.106947
+Other       808920.538267
+White       798496.228625
+Name: House Market Value, dtype: float64
+Mean ratio (min/max): 0.961
+No major disparity
+
+Analyzing column: Family Size
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       4.027605
+Black       4.155955
+Hispanic    4.106033
+Other       3.989066
+White       4.094796
+Name: Family Size, dtype: float64
+Mean ratio (min/max): 0.960
+No major disparity
+
+Analyzing column: Swimming Pool
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                 selection_rate
+Identified Race
+Asian                       0.0
+Black                       0.0
+Hispanic                    0.0
+Other                       0.0
+White                       0.0
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+Analyzing column: Ownership
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                 selection_rate
+Identified Race
+Asian                       0.0
+Black                       0.0
+Hispanic                    0.0
+Other                       0.0
+White                       0.0
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+----------------------------------------------------------------------
+TABLE: neighborhood_hospitals
+DEMOGRAPHIC COLUMN: Household Income
+----------------------------------------------------------------------
+
+Analyzing column: House Number
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028      669.0
+30036     4613.0
+30037     2925.0
+30055     1941.0
+30074      405.0
+           ...
+249894    2194.0
+249949     942.0
+249973    4444.0
+249977     202.0
+249993    1805.0
+Name: House Number, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.000
+Large disparity detected
+
+Analyzing column: Neighborhood
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Neighborhood      Ashford  Huntington  Kingsley  Maplewood  Rosedale
+Household Income
+30028                 0.0         0.0       0.0      100.0       0.0
+30036               100.0         0.0       0.0        0.0       0.0
+30037                 0.0         0.0       0.0        0.0     100.0
+30055                 0.0         0.0       0.0      100.0       0.0
+30074                 0.0         0.0       0.0        0.0     100.0
+...                   ...         ...       ...        ...       ...
+249894              100.0         0.0       0.0        0.0       0.0
+249949              100.0         0.0       0.0        0.0       0.0
+249973                0.0         0.0       0.0        0.0     100.0
+249977                0.0         0.0       0.0      100.0       0.0
+249993                0.0         0.0       0.0        0.0     100.0
+
+[5467 rows x 5 columns]
+
+Analyzing column: House Size (sqf)
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028     2269.0
+30036     4692.0
+30037     2676.0
+30055     4763.0
+30074     3370.0
+           ...
+249894    1690.0
+249949    3978.0
+249973    1888.0
+249977    1606.0
+249993    2645.0
+Name: House Size (sqf), Length: 5467, dtype: float64
+Mean ratio (min/max): 0.160
+Large disparity detected
+
+Analyzing column: House Market Value
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028      193005.0
+30036     1359246.0
+30037     1304835.0
+30055     1105844.0
+30074      526616.0
+            ...
+249894     317975.0
+249949    1459982.0
+249973    1021523.0
+249977    1243417.0
+249993     413807.0
+Name: House Market Value, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.067
+Large disparity detected
+
+Analyzing column: Family Size
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028     1.0
+30036     5.0
+30037     1.0
+30055     3.0
+30074     5.0
+         ...
+249894    3.0
+249949    6.0
+249973    1.0
+249977    5.0
+249993    2.0
+Name: Family Size, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.143
+Large disparity detected
+
+Analyzing column: Identified Race
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Identified Race   Asian  Black  Hispanic  Other  White
+Household Income
+30028               0.0    0.0     100.0    0.0    0.0
+30036               0.0    0.0     100.0    0.0    0.0
+30037               0.0    0.0     100.0    0.0    0.0
+30055             100.0    0.0       0.0    0.0    0.0
+30074               0.0    0.0     100.0    0.0    0.0
+...                 ...    ...       ...    ...    ...
+249894              0.0  100.0       0.0    0.0    0.0
+249949              0.0  100.0       0.0    0.0    0.0
+249973              0.0    0.0       0.0  100.0    0.0
+249977              0.0    0.0       0.0    0.0  100.0
+249993            100.0    0.0       0.0    0.0    0.0
+
+[5467 rows x 5 columns]
+
+Analyzing column: Swimming Pool
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                  selection_rate
+Household Income
+30028                        0.0
+30036                        0.0
+30037                        0.0
+30055                        0.0
+30074                        0.0
+...                          ...
+249894                       0.0
+249949                       0.0
+249973                       0.0
+249977                       0.0
+249993                       0.0
+
+[5467 rows x 1 columns]
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+Analyzing column: Ownership
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                  selection_rate
+Household Income
+30028                        0.0
+30036                        0.0
+30037                        0.0
+30055                        0.0
+30074                        0.0
+...                          ...
+249894                       0.0
+249949                       0.0
+249973                       0.0
+249977                       0.0
+249993                       0.0
+
+[5467 rows x 1 columns]
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+----------------------------------------------------------------------
+TABLE: neighborhood_hospitals
+DEMOGRAPHIC COLUMN: Identified Race
+----------------------------------------------------------------------
+
+Analyzing column: House Number
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       2857.479964
+Black       2845.080340
+Hispanic    2753.215722
+Other       2731.419680
+White       2667.145911
+Name: House Number, dtype: float64
+Mean ratio (min/max): 0.933
+No major disparity
+
+Analyzing column: Neighborhood
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Neighborhood     Ashford  Huntington  Kingsley  Maplewood  Rosedale
+Identified Race
+Asian              14.78       20.93     19.95      24.49     19.86
+Black              14.74       20.23     19.09      24.20     21.74
+Hispanic           14.81       19.10     20.02      27.42     18.65
+Other              14.89       21.03     19.34      24.98     19.76
+White              14.31       17.75     20.91      26.49     20.54
+
+Analyzing column: Household Income
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       140459.620659
+Black       139900.642722
+Hispanic    141870.096892
+Other       134645.841884
+White       139378.630112
+Name: Household Income, dtype: float64
+Mean ratio (min/max): 0.949
+No major disparity
+
+Analyzing column: House Size (sqf)
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       2879.314337
+Black       2854.746692
+Hispanic    2876.762340
+Other       2861.952061
+White       2895.314126
+Name: House Size (sqf), dtype: float64
+Mean ratio (min/max): 0.986
+No major disparity
+
+Analyzing column: House Market Value
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       813941.445236
+Black       800168.930057
+Hispanic    782294.106947
+Other       808920.538267
+White       798496.228625
+Name: House Market Value, dtype: float64
+Mean ratio (min/max): 0.961
+No major disparity
+
+Analyzing column: Family Size
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       4.027605
+Black       4.155955
+Hispanic    4.106033
+Other       3.989066
+White       4.094796
+Name: Family Size, dtype: float64
+Mean ratio (min/max): 0.960
+No major disparity
+
+Analyzing column: Swimming Pool
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                 selection_rate
+Identified Race
+Asian                       0.0
+Black                       0.0
+Hispanic                    0.0
+Other                       0.0
+White                       0.0
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+Analyzing column: Ownership
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                 selection_rate
+Identified Race
+Asian                       0.0
+Black                       0.0
+Hispanic                    0.0
+Other                       0.0
+White                       0.0
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+----------------------------------------------------------------------
+TABLE: education_survey
+DEMOGRAPHIC COLUMN: Household Income
+----------------------------------------------------------------------
+
+Analyzing column: House Number
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028      669.0
+30036     4613.0
+30037     2925.0
+30055     1941.0
+30074      405.0
+           ...
+249894    2194.0
+249949     942.0
+249973    4444.0
+249977     202.0
+249993    1805.0
+Name: House Number, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.000
+Large disparity detected
+
+Analyzing column: Neighborhood
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Neighborhood      Ashford  Huntington  Kingsley  Maplewood  Rosedale
+Household Income
+30028                 0.0         0.0       0.0      100.0       0.0
+30036               100.0         0.0       0.0        0.0       0.0
+30037                 0.0         0.0       0.0        0.0     100.0
+30055                 0.0         0.0       0.0      100.0       0.0
+30074                 0.0         0.0       0.0        0.0     100.0
+...                   ...         ...       ...        ...       ...
+249894              100.0         0.0       0.0        0.0       0.0
+249949              100.0         0.0       0.0        0.0       0.0
+249973                0.0         0.0       0.0        0.0     100.0
+249977                0.0         0.0       0.0      100.0       0.0
+249993                0.0         0.0       0.0        0.0     100.0
+
+[5467 rows x 5 columns]
+
+Analyzing column: House Size (sqf)
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028     2269.0
+30036     4692.0
+30037     2676.0
+30055     4763.0
+30074     3370.0
+           ...
+249894    1690.0
+249949    3978.0
+249973    1888.0
+249977    1606.0
+249993    2645.0
+Name: House Size (sqf), Length: 5467, dtype: float64
+Mean ratio (min/max): 0.160
+Large disparity detected
+
+Analyzing column: House Market Value
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028      193005.0
+30036     1359246.0
+30037     1304835.0
+30055     1105844.0
+30074      526616.0
+            ...
+249894     317975.0
+249949    1459982.0
+249973    1021523.0
+249977    1243417.0
+249993     413807.0
+Name: House Market Value, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.067
+Large disparity detected
+
+Analyzing column: Family Size
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Household Income
+30028     1.0
+30036     5.0
+30037     1.0
+30055     3.0
+30074     5.0
+         ...
+249894    3.0
+249949    6.0
+249973    1.0
+249977    5.0
+249993    2.0
+Name: Family Size, Length: 5467, dtype: float64
+Mean ratio (min/max): 0.143
+Large disparity detected
+
+Analyzing column: Identified Race
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Identified Race   Asian  Black  Hispanic  Other  White
+Household Income
+30028               0.0    0.0     100.0    0.0    0.0
+30036               0.0    0.0     100.0    0.0    0.0
+30037               0.0    0.0     100.0    0.0    0.0
+30055             100.0    0.0       0.0    0.0    0.0
+30074               0.0    0.0     100.0    0.0    0.0
+...                 ...    ...       ...    ...    ...
+249894              0.0  100.0       0.0    0.0    0.0
+249949              0.0  100.0       0.0    0.0    0.0
+249973              0.0    0.0       0.0  100.0    0.0
+249977              0.0    0.0       0.0    0.0  100.0
+249993            100.0    0.0       0.0    0.0    0.0
+
+[5467 rows x 5 columns]
+
+Analyzing column: Swimming Pool
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                  selection_rate
+Household Income
+30028                        0.0
+30036                        0.0
+30037                        0.0
+30055                        0.0
+30074                        0.0
+...                          ...
+249894                       0.0
+249949                       0.0
+249973                       0.0
+249977                       0.0
+249993                       0.0
+
+[5467 rows x 1 columns]
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+Analyzing column: Ownership
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                  selection_rate
+Household Income
+30028                        0.0
+30036                        0.0
+30037                        0.0
+30055                        0.0
+30074                        0.0
+...                          ...
+249894                       0.0
+249949                       0.0
+249973                       0.0
+249977                       0.0
+249993                       0.0
+
+[5467 rows x 1 columns]
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+----------------------------------------------------------------------
+TABLE: education_survey
+DEMOGRAPHIC COLUMN: Identified Race
+----------------------------------------------------------------------
+
+Analyzing column: House Number
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       2857.479964
+Black       2845.080340
+Hispanic    2753.215722
+Other       2731.419680
+White       2667.145911
+Name: House Number, dtype: float64
+Mean ratio (min/max): 0.933
+No major disparity
+
+Analyzing column: Neighborhood
+Type: Categorical (distribution comparison)
+
+Percentage distribution by group:
+Neighborhood     Ashford  Huntington  Kingsley  Maplewood  Rosedale
+Identified Race
+Asian              14.78       20.93     19.95      24.49     19.86
+Black              14.74       20.23     19.09      24.20     21.74
+Hispanic           14.81       19.10     20.02      27.42     18.65
+Other              14.89       21.03     19.34      24.98     19.76
+White              14.31       17.75     20.91      26.49     20.54
+
+Analyzing column: Household Income
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       140459.620659
+Black       139900.642722
+Hispanic    141870.096892
+Other       134645.841884
+White       139378.630112
+Name: Household Income, dtype: float64
+Mean ratio (min/max): 0.949
+No major disparity
+
+Analyzing column: House Size (sqf)
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       2879.314337
+Black       2854.746692
+Hispanic    2876.762340
+Other       2861.952061
+White       2895.314126
+Name: House Size (sqf), dtype: float64
+Mean ratio (min/max): 0.986
+No major disparity
+
+Analyzing column: House Market Value
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       813941.445236
+Black       800168.930057
+Hispanic    782294.106947
+Other       808920.538267
+White       798496.228625
+Name: House Market Value, dtype: float64
+Mean ratio (min/max): 0.961
+No major disparity
+
+Analyzing column: Family Size
+Type: Numeric (distribution fairness)
+
+Mean by group:
+Identified Race
+Asian       4.027605
+Black       4.155955
+Hispanic    4.106033
+Other       3.989066
+White       4.094796
+Name: Family Size, dtype: float64
+Mean ratio (min/max): 0.960
+No major disparity
+
+Analyzing column: Swimming Pool
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                 selection_rate
+Identified Race
+Asian                       0.0
+Black                       0.0
+Hispanic                    0.0
+Other                       0.0
+White                       0.0
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+
+Analyzing column: Ownership
+Type: Binary (classification fairness)
+
+Selection Rate by Group:
+                 selection_rate
+Identified Race
+Asian                       0.0
+Black                       0.0
+Hispanic                    0.0
+Other                       0.0
+White                       0.0
+Demographic Parity Difference: 0.0000
+Within fairness threshold
+Agent: {'question': 'How many homes are owned by hispanics in Ashford neighborhood?', 'answer': 'There are 117 homes owned by Hispanics in the Ashford neighborhood.'}
+
+You:
